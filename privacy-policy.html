@@ -61,10 +61,12 @@
   <main class="wrap">
     <section class="card">
       <h1>Privacy Policy</h1>
-      <p class="meta"><strong>App:</strong> ReceiptFlow<br><strong>Last updated:</strong> August 16, 2026</p>
+      <p class="meta"><strong>App:</strong> ReceiptFlow<br><strong>Last updated:</strong> December 16, 2026</p>
 
       <h2>1. Introduction</h2>
       <p>This Privacy Policy explains how ReceiptFlow ("we", "our", or "us") collects, uses, and protects information when you use the ReceiptFlow mobile application.</p>
+
+      <p>Starting with ReceiptFlow 1.1.0 (build 9), ReceiptFlow stores your receipts on your device. You can share CSV and PDF exports with a destination you choose. Google Sign-In and the app’s direct Google Drive backup and restore are available only in earlier builds. If you have an earlier copy, see sections 3.3, 5, and 8 for where it is stored and how to manage it.</p>
 
       <h2>2. Contact</h2>
       <p>If you have privacy questions, contact: <a href="mailto:bob.marin9613@gmail.com">bob.marin9613@gmail.com</a></p>
@@ -72,24 +74,24 @@
       <h2>3. Information We Process</h2>
       <p><strong>3.1 Receipt and app data</strong></p>
       <p>ReceiptFlow processes receipt images on your device to recognize text. A saved receipt record may include vendor, amount, tax, date, category, notes, raw recognized text, client and project names, receipt number, payment method, currency, deductible status, duplicate and quality information, timestamps, and an edit audit trail. Recognized text may also contain names, addresses, phone numbers, payment-related details, or other personal or financial information printed on a receipt.</p>
-      <p>The source image is used for on-device recognition and is not added to the saved ReceiptFlow record or Google Drive backup. Receipt records, merchant rules, tax-mode status, app settings, reminder preferences, and purchase entitlement status are stored locally on your device.</p>
+      <p>The source image is used for on-device recognition and is not added to the saved ReceiptFlow record or to backups created by earlier builds. Receipt records, merchant rules, tax-mode status, app settings, reminder preferences, and purchase entitlement status are stored locally on your device.</p>
 
       <p><strong>3.2 Permissions and device access</strong></p>
       <ul>
         <li>Camera: to capture a receipt for on-device text recognition.</li>
         <li>Photos/Media: to select a receipt image from your device.</li>
         <li>Notifications: to deliver reminders you configure.</li>
-        <li>Internet: to load ads, process purchases, connect optional Google Drive backup, and transmit optional analytics or crash diagnostics after consent.</li>
+        <li>Internet: to load ads, process purchases, and transmit optional analytics or crash diagnostics after consent. Earlier builds also used the internet for optional Google Drive backup.</li>
       </ul>
 
-      <p><strong>3.3 Optional Google Sign-In and Google Drive backup</strong></p>
-      <p>Google Drive backup is an optional premium feature. ReceiptFlow does not create a ReceiptFlow account. If you choose to connect Google Drive, Google Sign-In authenticates an existing Google Account. Google Sign-In may make basic account details such as your name, email address, and Google account identifier available during authentication. ReceiptFlow uses and stores the connected email address locally only to show which account is connected; it does not include that email address in analytics or the backup file.</p>
-      <p>ReceiptFlow requests only the Google Drive application-data scope. It creates or updates a file named <code>receiptflow_backup.json</code> in the hidden <code>appDataFolder</code> of your own Google Drive. That folder is accessible to ReceiptFlow through your authorization and is not a normal user-visible Drive folder.</p>
+      <p><strong>3.3 Google Sign-In and Google Drive backup in earlier builds</strong></p>
+      <p>Earlier builds offered Google Drive backup as an optional premium feature. ReceiptFlow does not create a ReceiptFlow account. If you connect Google Drive in an earlier build, Google Sign-In authenticates an existing Google Account. Google Sign-In may make basic account details such as your name, email address, and Google account identifier available during authentication. ReceiptFlow uses and stores the connected email address locally only to show which account is connected; it does not include that email address in analytics or the backup file.</p>
+      <p>For this feature, earlier builds request only the Google Drive application-data scope. Those builds create or update a file named <code>receiptflow_backup.json</code> in the hidden <code>appDataFolder</code> of your own Google Drive. That folder is accessible to ReceiptFlow through your authorization and is not a normal user-visible Drive folder.</p>
       <p>The backup contains the saved receipt records described in section 3.1, including raw recognized text, together with merchant rules and tax-mode status. It does not contain the source receipt images, Google account email, purchase credentials, or advertising data. Backup traffic is encrypted in transit by Google's HTTPS services.</p>
 
       <p><strong>3.4 Optional Firebase Analytics and Crashlytics</strong></p>
-      <p>Firebase Analytics and Firebase Crashlytics are disabled by default. ReceiptFlow asks you once whether you want to share limited usage analytics and crash diagnostics. They remain off unless you explicitly allow them, and you can change the choice later under Settings.</p>
-      <p>If enabled, Google Firebase may process app and device information, pseudonymous installation or device identifiers, automatically generated app/session events, controlled feature events (such as onboarding completion, camera versus gallery entry, OCR success or failure, reminder status, paywall and purchase outcome, and export format), and crash reports containing stack traces and technical app/device state.</p>
+      <p>Firebase Analytics and Firebase Crashlytics are disabled by default and stay off unless you explicitly allow them. You can choose whether to share limited usage analytics and crash diagnostics in Settings. Earlier builds also asked for this choice once in the app.</p>
+      <p>If enabled, Google Firebase may process app and device information, pseudonymous installation or device identifiers, automatically generated app/session events, controlled feature events (such as saving your first receipt), and crash reports containing stack traces and technical app/device state. Earlier builds could also record events about onboarding, camera or gallery entry, text recognition outcomes, reminder status, paywall and purchase outcomes, and export format.</p>
       <p>ReceiptFlow does not intentionally send receipt or OCR contents, vendor names, amounts, taxes, dates, notes, categories you enter, client or project data, images, file paths, exact reminder times, Google account email, purchase tokens, or order IDs to Firebase. Firebase advertising-ID collection and Analytics ad-personalization signals are disabled in the app configuration.</p>
       <p>Turning this setting off requests the Firebase SDKs to stop future automatic collection and deletes Crashlytics reports that remain unsent on your device. It does not delete analytics events or crash reports that were already transmitted to Google.</p>
 
@@ -106,7 +108,7 @@
         <li>Provide core receipt scanning and expense tracking functionality.</li>
         <li>Save and display your receipt history.</li>
         <li>Generate exports (CSV/PDF) when requested.</li>
-        <li>Provide optional Google Drive backup and restore when you connect it.</li>
+        <li>Provide optional Google Drive backup and restore when you connect it in an earlier build.</li>
         <li>Improve app reliability and user experience when optional Firebase collection is enabled.</li>
         <li>Display ads and process advertising choices in the free version.</li>
         <li>Process purchase status and unlock premium features.</li>
@@ -115,14 +117,15 @@
       <h2>5. Data Storage and Retention</h2>
       <ul>
         <li>Receipt and settings data are stored locally on your device until you delete them or the operating system removes the app's data.</li>
-        <li>If you enable Google Drive backup, the latest backup remains in your Google Drive application-data folder until it is overwritten or you remove that app data through Google Drive.</li>
+        <li>Depending on your device and settings, Android may include app data in a system backup or a device-to-device transfer. Android’s backup service can use Google cloud storage. You can manage this in your device settings. <a href="https://developer.android.com/identity/data/autobackup">How Android system backup works</a>.</li>
+        <li>Copies created by earlier builds can remain in ReceiptFlow's hidden application-data folder in your Google Drive. Updating to build 9 does not modify or delete those copies. You can remove them through Google Drive's connected-app controls.</li>
         <li>Deleting or uninstalling ReceiptFlow from your phone does not by itself guarantee deletion of an existing Google Drive backup.</li>
         <li>Google, Firebase, AdMob, and Google Play retain data they process according to their applicable settings, retention rules, and privacy policies.</li>
       </ul>
 
       <h2>6. Data Sharing</h2>
       <p>We do not sell your personal data.</p>
-      <p>Data is transmitted to Google only when needed for the features described above: Google Sign-In and Drive for optional backup, Firebase after optional telemetry consent, AdMob for advertising, and Google Play for purchases. These services process data under their own terms and privacy policies.</p>
+      <p>Google services process data for the features described above. These include Firebase after optional telemetry consent, AdMob for advertising, Google Play for purchases, and Google Sign-In and Drive for optional backup in earlier builds. These services process data under their own terms and privacy policies. When you share an export through your device's share menu, the destination you choose receives a copy of the file under its own policies.</p>
       <ul>
         <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
         <li><a href="https://policies.google.com/technologies/ads">Google advertising technologies</a></li>
@@ -140,11 +143,11 @@
         <li>Delete receipts and notes stored locally in the app.</li>
         <li>Turn optional Firebase Analytics and Crashlytics on or off in ReceiptFlow Settings.</li>
         <li>Review or change available AdMob privacy choices in ReceiptFlow Settings.</li>
-        <li>Connect or disconnect Google Drive backup.</li>
+        <li>Connect or disconnect Google Drive backup in earlier builds, and manage earlier copies through Google Drive's connected-app controls.</li>
       </ul>
 
-      <p><strong>Google Drive disconnection and deletion:</strong> Disconnecting Google Drive in ReceiptFlow clears the locally cached connected-email and backup status, turns off automatic backup, and asks Google Sign-In to disconnect the Google authorization. It does <strong>not</strong> delete <code>receiptflow_backup.json</code> or the hidden Drive application-data folder.</p>
-      <p>Deleting a receipt in ReceiptFlow deletes the local record. If automatic backup remains enabled, a later backup updates the single Drive backup with the current local data. If no later backup occurs, the existing Drive backup may still contain the previously backed-up record. ReceiptFlow currently has no in-app command to delete the remote backup. To remove it, delete ReceiptFlow's hidden app data using Google Drive's connected-app or manage-app-data controls. You may also contact us for guidance.</p>
+      <p><strong>Google Drive disconnection and deletion in earlier builds.</strong> Disconnecting Google Drive in an earlier build clears the locally cached connected-email and backup status, turns off automatic backup, and asks Google Sign-In to disconnect the Google authorization. It does <strong>not</strong> delete <code>receiptflow_backup.json</code> or the hidden Drive application-data folder.</p>
+      <p>Deleting a receipt in ReceiptFlow deletes the local record. In an earlier build where automatic backup remains enabled, a later backup updates the single Drive backup with the current local data. If no later backup occurs, the existing Drive backup may still contain the previously backed-up record. To remove a remote backup, open Google Drive on a computer, go to Settings, select Manage apps, then choose Delete hidden app data under ReceiptFlow's Options. <a href="https://support.google.com/googleone/answer/9004014?hl=en">Google’s instructions for hidden app data</a>. You may also contact us for guidance.</p>
       <p>Because ReceiptFlow does not create its own user account, there is no separate ReceiptFlow account to delete.</p>
 
       <h2>9. Security</h2>
